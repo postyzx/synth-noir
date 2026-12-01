@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SYNTH-NOIR — Real-time Web Audio API darkwave 16-step drum & bass sequencer, selectable SAW/TRI/SQUARE C-minor lead synth, stereo tempo-synced echo delay, and live oscilloscope.">
+  <meta property="og:title" content="SYNTH-NOIR // Darkwave Web Audio Step Sequencer">
+  <meta property="og:description" content="Zero-dependency browser darkwave groovebox with 16-step sequencer, SAW/TRI/SQUARE synthesizer, stereo ping-pong Web Audio delay, and real-time oscilloscope.">
+  <meta property="og:type" content="website">
+  <title>SYNTH-NOIR // Darkwave Web Audio Step Sequencer — POSTYZX</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050205'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23ff0a44' stroke-width='3'/%3E%3Cpolyline points='10,36 20,36 26,18 36,48 44,26 54,36' fill='none' stroke='%23ff0a44' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="rack">
+    <header class="bar">
+      <div class="brand">
+        <span class="badge">SYNTH-NOIR v2.2</span>
+        <div>
+          <h1>SYNTH-NOIR // DARKWAVE SEQUENCER</h1>
+          <span class="subtitle">REAL-TIME WEB AUDIO SYNTHESIS • C-MINOR ENGINE • BY POSTYZX</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn play" id="btn-play" title="Toggle transport (Space)">▶ PLAY</button>
+        <button type="button" class="btn" id="btn-preset">PRESET: MYSTIC 1864</button>
+        <button type="button" class="btn" id="btn-clear">CLEAR</button>
+      </div>
+    </header>
+
+    <section class="synth-strip" aria-label="Synthesizer modulation and FX controls">
+      <div class="module-grp">
+        <span class="mod-label">OSC WAVE</span>
+        <div class="wave-selector" role="radiogroup" aria-label="Lead and bass oscillator waveform">
+          <button type="button" class="seg-btn active" role="radio" aria-checked="true" data-wave="sawtooth">SAW</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-wave="triangle">TRI</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-wave="square">SQUARE</button>
+        </div>
+      </div>
+
+      <div class="module-grp">
+        <span class="mod-label">STEREO FX</span>
+        <button type="button" class="btn fx-btn" id="btn-delay" aria-pressed="false">
+          <span class="led"></span>ECHO / DELAY: OFF
+        </button>
+      </div>
+
+      <div class="sliders">
+        <label class="slider-grp">
+          <span>BPM</span>
+          <input type="range" id="bpm" min="88" max="144" value="116">
+          <b id="bpm-val">116</b>
+        </label>
+        <label class="slider-grp">
+          <span>CUTOFF</span>
+          <input type="range" id="cutoff" min="260" max="4600" value="1600">
+          <b id="cutoff-val">1.6k</b>
+        </label>
+        <label class="slider-grp">
+          <span>RES</span>
+          <input type="range" id="resonance" min="1" max="14" step="0.5" value="4.5">
+          <b id="res-val">4.5</b>
+        </label>
+      </div>
+    </section>
+
+    <section class="scope-card">
+      <div class="scope-head">
+        <span>LIVE MASTER OSCILLOSCOPE</span>
+        <span id="patch-readout" class="patch-readout">SAW + SUB TRI • LPF 1600Hz • STEREO ECHO: BYPASS</span>
+      </div>
+      <canvas id="scope" width="900" height="92" aria-label="Live Web Audio oscilloscope"></canvas>
+    </section>
+
+    <section class="seq-card" aria-label="16-step drum and bass sequencer">
+      <div class="step-ruler" id="step-ruler"></div>
+      <div id="seq-grid"></div>
+    </section>
+
+    <section class="keys-card" aria-label="Playable C-minor lead keyboard">
+      <div class="keys-head">
+        <span>PLAYABLE C-MINOR DARKWAVE LEAD SYNTH (CLICK OR KEYS A–K • SPACE TO PLAY/STOP)</span>
+        <div class="oct-controls">
+          <button type="button" class="btn xs" id="btn-oct-down">OCT −</button>
+          <span id="oct-label" class="oct-val">OCT 0</span>
+          <button type="button" class="btn xs" id="btn-oct-up">OCT +</button>
+        </div>
+      </div>
+      <div class="keyboard" id="keyboard"></div>
+    </section>
+
+    <footer class="foot">
+      <span>SYNTH-NOIR • PURE WEB AUDIO API • ZERO SAMPLES • MIT LICENSE</span>
+      <a href="https://github.com/harmfuldz-netizen/synth-noir" target="_blank" rel="noopener noreferrer">GITHUB REPO ↗</a>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
