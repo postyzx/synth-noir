@@ -2,7 +2,7 @@
 
 **Real-Time Web Audio Darkwave 16-Step Drum & Bass Sequencer + Playable C-Minor Lead Synth + Live Oscilloscope.**
 
-> **Live Demo:** https://harmfuldz-netizen.github.io/synth-noir/
+> **Live Demo:** https://postyzx.github.io/synth-noir/
 
 SYNTH-NOIR is a zero-sample, browser-native Web Audio API darkwave groovebox. Every kick drum, noise snare, metallic hi-hat, sub-layered C-minor bassline, lead synth note, and stereo ping-pong echo is synthesized live in real time using pure HTML5, CSS3, and ES6 JavaScript.
 
@@ -29,7 +29,7 @@ synth-noir/
 ## Run Locally
 
 ```bash
-git clone https://github.com/harmfuldz-netizen/synth-noir.git
+git clone https://github.com/postyzx/synth-noir.git
 cd synth-noir
 
 python -m http.server 8080
@@ -40,4 +40,4 @@ Open `http://localhost:8080`, hit **PLAY** (or press `Space`), toggle **ECHO / D
 
 ## License
 
-MIT © 2026 POSTYZX (`harmfuldz-netizen`) — see [LICENSE](./LICENSE).
+MIT © 2026 POSTYZX (`postyzx`) — see [LICENSE](./LICENSE).
